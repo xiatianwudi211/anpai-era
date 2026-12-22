@@ -1,382 +1,77 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>暗牌纪元 · 世界事件档案馆</title>
-<meta name="description" content="沉浸式历史档案馆 × 组局式卡牌对战。用一份档案，换一局历史，30 分钟就能打完。" />
-<link rel="stylesheet" href="style.css" />
-<link rel="stylesheet" href="components/LineSidebar.css" />
-<link rel="stylesheet" href="components/NeonGlyphs.css" />
-<link rel="stylesheet" href="components/NeonLogo.css" />
-<link rel="stylesheet" href="components/GlassSurface.css" />
-<script src="components/NeonGlyphs.js" defer></script>
-<script src="components/NeonLogo.js" defer></script>
-<script src="components/GlassSurface.js" defer></script>
-</head>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>暗牌纪元 · 数字娱乐 IP 世界事件档案馆</title>
+<meta name="description" content="暗牌纪元是一款以历史事件为主题的数字策略卡牌游戏。探索世界观、十二张事件牌、明暗牌机制与四人对战玩法。">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="components/LineSidebar.css"><link rel="stylesheet" href="components/NeonGlyphs.css"><link rel="stylesheet" href="components/NeonLogo.css"><link rel="stylesheet" href="components/GlassSurface.css">
+<script src="components/NeonGlyphs.js" defer></script><script src="components/NeonLogo.js" defer></script><script src="components/GlassSurface.js" defer></script></head>
 <body>
-
-<!-- ============ 侧边导航 LineSidebar (react-bits) ============ -->
-<aside class="sidebar-dock" aria-label="侧边导航">
-  <nav class="line-sidebar line-sidebar--markers line-sidebar--scale-tick" id="lineSidebar"
-    style="--accent-color:#A855F7;--text-color:#c4c4c4;--marker-color:#6c6c6c;--marker-length:60px;--marker-gap:0px;--tick-scale:0.5;--max-shift:30px;--item-gap:20px;--font-size:1.1rem;--smoothing:100ms">
-    <ul class="line-sidebar__list">
-      <li class="line-sidebar__item" data-target="top"><span class="line-sidebar__marker" aria-hidden="true"></span><span class="line-sidebar__label"><span class="line-sidebar__index">01</span><span class="line-sidebar__text">概览</span></span></li>
-      <li class="line-sidebar__item" data-target="concept"><span class="line-sidebar__marker" aria-hidden="true"></span><span class="line-sidebar__label"><span class="line-sidebar__index">02</span><span class="line-sidebar__text">概念</span></span></li>
-      <li class="line-sidebar__item" data-target="device"><span class="line-sidebar__marker" aria-hidden="true"></span><span class="line-sidebar__label"><span class="line-sidebar__index">03</span><span class="line-sidebar__text">装置</span></span></li>
-      <li class="line-sidebar__item" data-target="visuals"><span class="line-sidebar__marker" aria-hidden="true"></span><span class="line-sidebar__label"><span class="line-sidebar__index">04</span><span class="line-sidebar__text">视觉</span></span></li>
-      <li class="line-sidebar__item" data-target="cards"><span class="line-sidebar__marker" aria-hidden="true"></span><span class="line-sidebar__label"><span class="line-sidebar__index">05</span><span class="line-sidebar__text">卡牌</span></span></li>
-    </ul>
-  </nav>
-</aside>
-
-<!-- ============ 背景纹理 ============ -->
-<div class="grain" aria-hidden="true"></div>
-<div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
-
-<!-- ============ 霓虹字形背景（NeonGlyphs · 主题配色） ============ -->
-<div class="neon-bg" id="neonBg" aria-hidden="true"></div>
-
-<!-- ============ 导航 ============ -->
-<header class="nav" id="nav">
-  <a class="brand" href="#top" aria-label="暗牌纪元首页">
-    <span class="brand-mark" aria-hidden="true">
-      <svg viewBox="0 0 32 32" fill="none"><path d="M16 3 29 27H3L16 3Z" stroke="currentColor" stroke-width="1.4"/><path d="M16 10 23 24H9l7-14Z" fill="currentColor"/><circle cx="16" cy="19" r="2" fill="#121314"/></svg>
-    </span>
-    <span class="brand-text">暗牌纪元<em>档案馆 · 1945</em></span>
-  </a>
-  <nav class="nav-links" aria-label="主导航">
-    <a href="#concept">概念</a>
-    <a href="#world">世界观</a>
-    <a href="#spaces">空间</a>
-    <a href="#device">装置</a>
-    <a href="#visuals">视觉</a>
-  </nav>
-  <div class="nav-actions">
-    <a class="btn btn-ghost" href="#journey">体验流程</a>
-    <a class="btn btn-accent" href="#landing">预约入档 <span aria-hidden="true">↗</span></a>
-  </div>
-  <button class="menu-toggle" id="menuToggle" aria-label="展开菜单" aria-expanded="false"><span></span><span></span></button>
-</header>
-
+<aside class="sidebar-dock" aria-label="侧边导航"><nav class="line-sidebar line-sidebar--markers line-sidebar--scale-tick" id="lineSidebar" style="--accent-color:#A855F7;--text-color:#c4c4c4;--marker-color:#6c6c6c;--marker-length:60px;--marker-gap:0px;--tick-scale:0.5;--max-shift:30px;--item-gap:20px;--font-size:1.1rem;--smoothing:100ms"><ul class="line-sidebar__list">
+<li class="line-sidebar__item" data-target="top"><span class="line-sidebar__marker"></span><span class="line-sidebar__label"><span class="line-sidebar__index">01</span><span class="line-sidebar__text">概览</span></span></li>
+<li class="line-sidebar__item" data-target="concept"><span class="line-sidebar__marker"></span><span class="line-sidebar__label"><span class="line-sidebar__index">02</span><span class="line-sidebar__text">世界观</span></span></li>
+<li class="line-sidebar__item" data-target="gameplay"><span class="line-sidebar__marker"></span><span class="line-sidebar__label"><span class="line-sidebar__index">03</span><span class="line-sidebar__text">玩法</span></span></li>
+<li class="line-sidebar__item" data-target="cards"><span class="line-sidebar__marker"></span><span class="line-sidebar__label"><span class="line-sidebar__index">04</span><span class="line-sidebar__text">卡牌</span></span></li>
+<li class="line-sidebar__item" data-target="visuals"><span class="line-sidebar__marker"></span><span class="line-sidebar__label"><span class="line-sidebar__index">05</span><span class="line-sidebar__text">视觉系统</span></span></li>
+</ul></nav></aside>
+<div class="grain" aria-hidden="true"></div><div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div><div class="neon-bg" id="neonBg" aria-hidden="true"></div>
+<header class="nav" id="nav"><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 3 29 27H3L16 3Z" stroke="currentColor" stroke-width="1.4"/><path d="M16 10 23 24H9l7-14Z" fill="currentColor"/><circle cx="16" cy="19" r="2" fill="#121314"/></svg></span><span class="brand-text">暗牌纪元<em>数字娱乐 IP · 1945</em></span></a>
+<nav class="nav-links"><a href="#concept">世界观</a><a href="#gameplay">游戏玩法</a><a href="#cards">卡牌图鉴</a><a href="#visuals">视觉系统</a></nav><div class="nav-actions"><a class="btn btn-ghost" href="#cards">查看卡牌</a><a class="btn btn-accent" href="#gameplay">开始探索 <span>↗</span></a></div><button class="menu-toggle" id="menuToggle" aria-label="展开菜单" aria-expanded="false"><span></span><span></span></button></header>
 <main id="top">
-
-  <!-- ============ HERO ============ -->
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="hero-copy">
-        <div class="eyebrow reveal"><span class="dot"></span> 世界事件档案馆 · 机密档案 1945</div>
-        <h1 class="hero-title reveal">
-          <span class="sr-only">暗牌纪元 · 把历史，做成一张能坐下打牌的桌。</span>
-          <span class="neon-logo-wrap" data-neon-logo
-            data-text="暗牌纪元" data-weight="800" data-scale="0.82"
-            data-base="#C9A961" data-colors="#6E8897,#D24539,#F05545,#C9A961,#E3C88B,#F0EBE0"
-            data-heat="0.58" data-radius="1.5" data-softness="0.25" data-swell="0.1"
-            data-idle="drift" data-speed="2" data-flare="1" data-intro="0"
-            aria-hidden="true">
-            <span class="neon-logo-fallback">暗牌纪元</span>
-          </span>
-        </h1>
-        <p class="hero-tagline reveal">把历史，做成一张能坐下打牌的<span class="hl">桌</span>。</p>
-        <p class="hero-sub reveal">沉浸式历史档案馆 × 组局式卡牌对战。<br />5 到 10 个人，用真实国家的身份入档，明牌压人、暗牌设伏，一局 30 分钟。</p>
-        <div class="hero-cta reveal">
-          <a class="btn btn-accent btn-lg" href="#journey">进入档案馆 <span aria-hidden="true">↗</span></a>
-          <a class="btn btn-outline btn-lg" href="#concept">了解概念 <span aria-hidden="true">↓</span></a>
-        </div>
-        <div class="hero-meta reveal">
-          <span>600–900 ㎡</span><i></i><span>5–10 人 / 局</span><i></i><span>30 分钟 / 轮</span>
-        </div>
-      </div>
-      <div class="hero-visual reveal">
-        <div class="poster-frame" data-glass-surface data-gs-refraction="0" data-gs-radius="4" data-gs-background-opacity="0.06" data-gs-blur="8" data-gs-saturation="1.2">
-          <img src="assets/p10_00.jpeg" alt="暗牌纪元竖版主视觉海报：悬浮的双面卡牌与冷灰蓝世界地图" />
-          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
-          <div class="poster-glass-note"><b>双面牌 · 一局定史</b><span>机密档案 / 1945-001 — 006</span></div>
-          <span class="frame-label">图 01 — 主视觉海报 / 竖版</span>
-        </div>
-        <div class="hero-stamp" aria-hidden="true">
-          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="50" cy="50" r="39" fill="none" stroke="currentColor" stroke-width="0.6"/><path d="M50 20 62 44H38L50 20Z" fill="currentColor"/><text x="50" y="68" text-anchor="middle" font-size="11" letter-spacing="2" fill="currentColor">1945</text></svg>
-        </div>
-      </div>
-    </div>
-    <div class="scroll-hint" aria-hidden="true"><span>向下滚动 · 开始探索</span><i></i></div>
-  </section>
-
-  <!-- ============ 数字 ============ -->
-  <section class="numbers">
-    <div class="num-grid">
-      <div class="num-item reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3"><div class="num-value">100<span>点</span></div><div class="num-label">可争夺的世界影响力</div></div>
-      <div class="num-item reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3"><div class="num-value">5<span>–</span>10<span>人</span></div><div class="num-label">单场组局规模</div></div>
-      <div class="num-item reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3"><div class="num-value">30<span>分钟</span></div><div class="num-label">单轮完整体验</div></div>
-      <div class="num-item reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3"><div class="num-value">10<span>/10</span></div><div class="num-label">翻牌时刻情绪峰值</div></div>
-    </div>
-  </section>
-
-  <!-- ============ 01 项目概述 ============ -->
-  <section class="section" id="concept">
-    <div class="sec-head reveal">
-      <div class="sec-index">01 / 项目概述</div>
-      <h2 class="sec-title">历史展能看，<br />不能<span class="hl">玩</span>。</h2>
-      <p class="sec-lead">市场不缺历史内容，也不缺社交的局。<br />缺的是一个真能坐下来打牌的场地。</p>
-    </div>
-
-    <div class="pain-grid">
-      <article class="pain reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3"><span class="pain-no">01</span><h3>历史展 · 只看不能玩</h3><p>观众全程接收，平均停留 40 分钟，复购率低。历史被放在玻璃柜里。</p></article>
-      <article class="pain reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3"><span class="pain-no">02</span><h3>社交局 · 有局没故事</h3><p>剧本杀与桌游吧解决「怎么一起玩」，一局散了关系也散了。</p></article>
-      <article class="pain reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3"><span class="pain-no">03</span><h3>卡牌 · 有牌没场</h3><p>线上出牌变成点一下；线下集换式卡牌没有真正能玩的场地。</p></article>
-    </div>
-
-    <!-- 玻璃文字框 · GlassSurface -->
-    <div class="glass-textbox-row">
-      <div class="glass-textbox glass-textbox--archive reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="18" data-gs-background-opacity="0.12" data-gs-blur="14" data-gs-saturation="1.4">
-        <div><span class="gt-no">档案摘录 / 001</span><h4>把历史放进玻璃柜，<br />不如放到牌桌上。</h4><p>观众不想被讲解，他们想参与、想争夺、想在 30 分钟里改写了历史。</p><span class="gt-tag">核心洞察</span></div>
-      </div>
-      <div class="glass-textbox glass-textbox--red reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="18" data-gs-background-opacity="0.12" data-gs-blur="14" data-gs-saturation="1.4">
-        <div><span class="gt-no">档案摘录 / 002</span><h4>真正让人上瘾的，<br />是「终于知道你藏了什么」。</h4><p>情绪峰值来自信息揭晓，而非声光刺激。翻牌时刻，是全场的呼吸点。</p><span class="gt-tag">情绪设计</span></div>
-      </div>
-    </div>
-
-    <div class="concept-band reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3">
-      <div class="band-label">核心概念 · 161 字</div>
-      <p>《暗牌纪元》里，历史档案馆就是一张能坐下打牌的桌子。5 到 10 个人，用真实国家的身份入档，明牌摆在桌面上压人，暗牌扣着设伏，一局 30 分钟。历史在这里是一件能争抢的东西，总额只有 100 点，谁拿到算谁的。谁跟谁结过盟、谁在背后出过手，终章都会挂在真相墙上。走的时候带一张写着自己名字的参与证书。</p>
-      <div class="band-foot"><span>一句话卖点</span><strong>用一份档案，换一局历史，30 分钟就能打完。</strong></div>
-    </div>
-
-  </section>
-
-  <!-- ============ 02 世界观 ============ -->
-  <section class="section section-alt" id="world">
-    <div class="sec-head reveal">
-      <div class="sec-index">02 / 世界观</div>
-      <h2 class="sec-title">历史解释权<br />只有<span class="hl">一份</span>。</h2>
-      <p class="sec-lead">2045 年，世界事件档案馆在一次时空扰动中，把历史事件打散成总量 100 点的「世界影响力」。各国争夺历史话语权。</p>
-    </div>
-
-    <div class="acts">
-      <article class="act reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3">
-        <div class="act-top"><span class="act-no">第一幕</span><span class="act-time">0–15 分钟</span></div>
-        <h3>入档</h3><div class="act-place">序厅 · 时间甬道</div>
-        <p>剪影墙亮起三代情报员；玩家领牌、抽阵营；非玩家角色「司马迁」讲述规则。</p>
-        <div class="act-emotion">情绪　好奇</div>
-      </article>
-      <article class="act reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3">
-        <div class="act-top"><span class="act-no">第二幕</span><span class="act-time">15–65 分钟</span></div>
-        <h3>藏牌</h3><div class="act-place">主厅 · 档案长桌 / 暗房屏风</div>
-        <p>明牌公开施压，暗牌隔屏风倒扣；紫外手电照牌角显影；每局限一次的「翻牌权」；火漆档案袋当场拆封。</p>
-        <div class="act-emotion">情绪　紧张 → 窥视</div>
-      </article>
-      <article class="act reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3">
-        <div class="act-top"><span class="act-no">第三幕</span><span class="act-time">65–90 分钟</span></div>
-        <h3>开档</h3><div class="act-place">终章 · 历史真相墙</div>
-        <p>幕布投影生成关系图谱，按时间轴揭晓所有人藏了什么；「翻牌时刻」灯带逐格点亮；打印专属参与证书。</p>
-        <div class="act-emotion">情绪　释压 → 掌控</div>
-      </article>
-    </div>
-
-    <div class="emotion-quote reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3">
-      <span class="quote-mark">“</span>
-      <p>我希望大家在我<strong>推开档案馆的门、还没坐下</strong>的时刻，感受到自己已经被当成同谋，并通过一份写着自己名字的人事档案实现。</p>
-      <span class="quote-by">— 设计意图 / 情绪简报</span>
-    </div>
-  </section>
-
-  <!-- ============ 03 空间 ============ -->
-  <section class="section" id="spaces">
-    <div class="sec-head reveal">
-      <div class="sec-index">03 / 场景设计</div>
-      <h2 class="sec-title">五区联动，<br />桌面就是<span class="hl">战场</span>。</h2>
-      <p class="sec-lead">600–900 ㎡ ｜ 序厅 → 主厅 → 暗房 → 外交角 → 终章</p>
-    </div>
-
-    <figure class="wide-figure reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="6" data-gs-background-opacity="0.08" data-gs-blur="10" data-gs-saturation="1.25">
-      <img src="assets/p06_00.jpeg" alt="序厅与入口手绘墨线轴测图，淡彩档案黄与情报红" loading="lazy" />
-      <figcaption>图 06 · 入口与序厅轴测 / 手绘墨线 · 淡彩档案黄 · 情报红 · 冷灰蓝</figcaption>
-    </figure>
-
-    <div class="space-list">
-      <article class="space reveal"><span class="space-no">01</span><div><h3>序厅 · 时间甬道</h3><p>剪影墙以单向透视膜呈现三代情报员轮廓；触碰触发竹简、打字机、电波杂音。入档办理替代干等。</p></div></article>
-      <article class="space reveal"><span class="space-no">02</span><div><h3>主厅 · 档案长桌</h3><p>胡桃木长桌，桌内嵌压力传感，拍桌激活对应国家区域灯光；桌面刻世界地图，六盏黄铜吊灯打出六个光斑。</p></div></article>
-      <article class="space reveal"><span class="space-no">03</span><div><h3>暗房 · 暗牌屏风区</h3><p>全场最安静也最危险。12 米屏风蚀刻《威斯特伐利亚和约》全文，字缝嵌发光灯珠；顶部射灯跟随手部。</p></div></article>
-      <article class="space reveal"><span class="space-no">04</span><div><h3>外交角 · 观察窗</h3><p>可编程发光二极管阵列，胜方国颜色更亮、败方熄灭。玩家自发结盟、交换情报的空间。</p></div></article>
-      <article class="space reveal"><span class="space-no">05</span><div><h3>终章 · 历史真相墙</h3><p>整墙实时投影关系图谱，红线连接每一张被翻开的暗牌；结算屏按时间轴回放关键决策。</p></div></article>
-    </div>
-  </section>
-
-  <!-- ============ 04 装置 ============ -->
-  <section class="section section-alt" id="device">
-    <div class="sec-head reveal">
-      <div class="sec-index">04 / 核心互动装置</div>
-      <h2 class="sec-title">全场最安静，<br />也最<span class="hl">危险</span>。</h2>
-      <p class="sec-lead">暗牌屏风 · 桌下暗格 —— 藏与翻的物理机制。</p>
-    </div>
-
-    <figure class="wide-figure reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="6" data-gs-background-opacity="0.08" data-gs-blur="10" data-gs-saturation="1.25">
-      <img src="assets/p07_00.jpeg" alt="暗牌屏风与长桌装置手绘轴测图" loading="lazy" />
-      <figcaption>图 07 · 暗牌屏风与长桌装置轴测</figcaption>
-    </figure>
-
-    <div class="device-cols">
-      <article class="device-card reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3">
-        <span class="device-no">装置 01</span>
-        <h3>暗牌屏风</h3>
-        <p>12 米折屏蚀刻《威斯特伐利亚和约》全文，字缝嵌发光灯珠，透出细密红光。</p>
-        <ul><li>底部压力感应，顶部射灯自动跟随手部，只照亮手背</li><li>暗牌隔屏风或倒扣放置，紫外手电照牌角显影</li><li>每局限用一次「翻牌权」</li></ul>
-      </article>
-      <article class="device-card reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3">
-        <span class="device-no">装置 02</span>
-        <h3>长桌与翻牌时刻</h3>
-        <p>桌下暗格与牛津布暗袋磁吸闭合，长桌内嵌压力传感，拍桌激活对应国家区域灯光。</p>
-        <ul><li>全场灯压到只剩桌面与灯带，灯带逐格点亮到牌面</li><li>暗牌真名同一秒对所有人公开</li><li>峰值设计：第 22–27 分钟，情绪值 10</li></ul>
-      </article>
-    </div>
-
-    <div class="glass-textbox glass-textbox--slate glass-textbox-solo reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="18" data-gs-background-opacity="0.12" data-gs-blur="14" data-gs-saturation="1.4">
-      <div><span class="gt-no">装置档案 / 机关说明</span><h4>全场最安静的一块玻璃，<br />却藏着最危险的牌。</h4><p>12 米蚀刻屏风、字缝里的红光、只照亮手背的射灯——物理机制让「藏」这件事可以被看见，却无法被看穿。</p><span class="gt-tag">暗牌屏风 · 桌下暗格</span></div>
-    </div>
-
-    <div class="peak reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3">
-      <div class="peak-ring"><span>22–27′</span><small>翻牌时刻</small></div>
-      <div class="peak-copy"><div class="peak-label">情绪峰值</div><h3>靠「终于知道别人藏了什么」，<br />而不是音量与烟花。</h3><p>好奇 · 入档 → 紧张 · 会不会坑我 → 窥视 · 想看对手底牌 → 释压 · 原来你也藏了 → 掌控 · 我改写了历史</p></div>
-    </div>
-  </section>
-
-  <!-- ============ 05 旅程 ============ -->
-  <section class="section" id="journey">
-    <div class="sec-head reveal">
-      <div class="sec-index">05 / 用户旅程</div>
-      <h2 class="sec-title">30 分钟，<br />六阶段，<span class="hl">一个峰值</span>。</h2>
-      <p class="sec-lead">单轮 30 分钟 · 6 阶段 · 1 个峰值（10 分）· 1 个必修低谷（5 分）</p>
-    </div>
-
-    <figure class="wide-figure reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="6" data-gs-background-opacity="0.08" data-gs-blur="10" data-gs-saturation="1.25">
-      <img src="assets/emotion-briefing.jpg" alt="手绘情绪简报、用户旅程与动线图：入场安检到离场六阶段情绪曲线" loading="lazy" />
-      <figcaption>情绪简报 + 用户旅程图 + 动线图 · 手绘原稿 / 单轮 30 分钟 · 5–10 人 · 6 阶段</figcaption>
-    </figure>
-
-    <div class="journey-grid">
-      <div class="journey reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3"><span>01</span><strong>到场 · 安检</strong><em>0–3′</em><p>排队、寄存、找入口。情绪 5</p></div>
-      <div class="journey reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3"><span>02</span><strong>入档登记</strong><em>3–7′</em><p>扫手环、戴徽章、拿档案袋。情绪 7</p></div>
-      <div class="journey reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3"><span>03</span><strong>落座 · 讲规则</strong><em>7–12′</em><p>抽阵营、看手牌，信息量变大。情绪 6</p></div>
-      <div class="journey reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3"><span>04</span><strong>明暗牌交锋</strong><em>12–22′</em><p>明牌摊开压人，暗牌扣在屏风后。情绪 8</p></div>
-      <div class="journey peak-j reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3"><span>05</span><strong>翻牌时刻</strong><em>22–27′</em><p>灯带逐格亮起，暗牌被翻开。情绪 10</p></div>
-      <div class="journey reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3"><span>06</span><strong>离场</strong><em>27–30′</em><p>看关系图谱回放，打印证书。情绪 8.5</p></div>
-    </div>
-  </section>
-
-  <!-- ============ 06 视觉 ============ -->
-  <section class="section section-alt" id="visuals">
-    <div class="sec-head reveal">
-      <div class="sec-index">06 / 视觉符号</div>
-      <h2 class="sec-title">六枚纹章，<br />六个<span class="hl">战区</span>。</h2>
-      <p class="sec-lead">中世纪纹章 × 冷战档案机构 · 档案编号 1945-001 至 006 · 雕版线稿</p>
-    </div>
-
-    <figure class="wide-figure reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="6" data-gs-background-opacity="0.08" data-gs-blur="10" data-gs-saturation="1.25">
-      <img src="assets/p08_00.jpeg" alt="六枚纹章与符号雕版线稿，标注档案 1945-001 至 006" loading="lazy" />
-      <figcaption>纹章与符号系统 / 冠狮 · 缪斯 · 电台 · 天平 · 双面牌 · 交叉钥匙</figcaption>
-    </figure>
-
-    <div class="symbol-grid">
-      <article class="symbol reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3"><span>01</span><h3>冠狮</h3><p>档案机构的权威与历史正统</p></article>
-      <article class="symbol reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3"><span>02</span><h3>缪斯与羽笔</h3><p>记录的起源与文书制度</p></article>
-      <article class="symbol reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3"><span>03</span><h3>电台与钥匙</h3><p>监听、解码与调阅权限</p></article>
-      <article class="symbol reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3"><span>04</span><h3>天平与书</h3><p>历史解释权的唯一性</p></article>
-      <article class="symbol reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3"><span>05</span><h3>双面牌与王冠</h3><p>明暗牌博弈的核心机制</p></article>
-      <article class="symbol reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3"><span>06</span><h3>交叉钥匙</h3><p>结盟、暗道与秘密交换</p></article>
-    </div>
-
-    <div class="palette reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3">
-      <div class="palette-head"><span>色彩系统</span><span>档案黄用于纸质载体 · 红色只用于高风险交互 · 冷灰蓝构成背景 · 荧光绿只属于暗牌</span></div>
-      <div class="swatches">
-        <div class="swatch" style="--c:#C9A961"><i></i><b>档案黄</b><em>#C9A961</em></div>
-        <div class="swatch" style="--c:#B4322B"><i></i><b>情报红</b><em>#B4322B</em></div>
-        <div class="swatch" style="--c:#5C7180"><i></i><b>冷灰蓝</b><em>#5C7180</em></div>
-        <div class="swatch" style="--c:#A8E05A"><i></i><b>荧光幽绿</b><em>#A8E05A</em></div>
-        <div class="swatch" style="--c:#1A1C1D"><i></i><b>墨黑</b><em>#1A1C1D</em></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 07 卡牌 ============ -->
-  <section class="section" id="cards">
-    <div class="sec-head reveal">
-      <div class="sec-index">07 / 卡牌与物料</div>
-      <h2 class="sec-title">一张牌，<br />有<span class="hl">两面</span>。</h2>
-      <p class="sec-lead">正面哑光事件图 / 背面热敏暗面 · 档案黄边框 · 情报红细线 · 墨黑卡面</p>
-    </div>
-
-    <div class="card-showcase">
-      <figure class="wide-figure reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="6" data-gs-background-opacity="0.08" data-gs-blur="10" data-gs-saturation="1.25">
-        <img src="assets/p03_03.jpeg" alt="十张历史事件卡牌铺排，档案黄牛皮纸边框与情报红细线" loading="lazy" />
-        <figcaption>双面卡牌 · 正面哑光事件图 / 档案编号 1945-001</figcaption>
-      </figure>
-      <div class="flip-demo reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3">
-        <div class="flip-label">互动演示 / 点击翻牌</div>
-        <div class="flip-card" id="flipCard" tabindex="0" role="button" aria-label="点击翻转卡牌">
-          <div class="flip-inner">
-            <div class="flip-face flip-front"><span class="flip-no">1945-001</span><div class="flip-art">▲<br />★</div><span class="flip-name">明牌 · 正面</span></div>
-            <div class="flip-face flip-back"><span class="flip-no">机密档案</span><div class="flip-glyph">?</div><span class="flip-name">暗面 · 体温按压 3 秒显影</span></div>
-          </div>
-        </div>
-        <p class="flip-hint">点击卡牌，模拟暗牌显影</p>
-      </div>
-    </div>
-
-    <div class="material-grid">
-      <figure class="material reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3"><img src="assets/p11_00.jpeg" alt="红色火漆封印静物" loading="lazy" /><figcaption><b>火漆封印</b><span>档案袋封口 · 红 · 圆 / 八角</span></figcaption></figure>
-      <figure class="material reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3"><img src="assets/p11_02.jpeg" alt="牛皮纸档案袋与牛津布暗袋物料" loading="lazy" /><figcaption><b>暗袋与档案袋</b><span>牛津布暗袋 · 磁吸闭合</span></figcaption></figure>
-      <figure class="material reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3"><img src="assets/p11_03.jpeg" alt="珐琅阵营徽章物料" loading="lazy" /><figcaption><b>珐琅徽章</b><span>阵营识别 · 胜方点亮</span></figcaption></figure>
-    </div>
-  </section>
-
-  <!-- ============ 08 落地 ============ -->
-  <section class="section section-alt" id="landing">
-    <div class="sec-head reveal">
-      <div class="sec-index">08 / 落地与传播</div>
-      <h2 class="sec-title">一次设计，<br /><span class="hl">三种规模</span>。</h2>
-      <p class="sec-lead">主馆做母体，快闪做引流，赛事做留存。</p>
-    </div>
-
-    <div class="tiers">
-      <article class="tier reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3"><span class="tier-no">01</span><h3>暗牌纪元</h3><div class="tier-scene">城市文旅 / 商业综合体</div><p>600–900 ㎡，常设。品牌母体、视觉标准源、内容持续更新。</p></article>
-      <article class="tier reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3"><span class="tier-no">02</span><h3>情报赌桌</h3><div class="tier-scene">商圈 / 音乐节 / 展会</div><p>集装箱级，3–7 天。低成本引流、社交传播、异地复制。</p></article>
-      <article class="tier reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3"><span class="tier-no">03</span><h3>历史暗牌</h3><div class="tier-scene">主题桌游吧 / 赛事</div><p>80–150 ㎡，周赛制。留存与复购、玩家社群、用户生成内容。</p></article>
-    </div>
-
-    <div class="takeaway reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="10" data-gs-background-opacity="0.14" data-gs-blur="10" data-gs-saturation="1.3">
-      <div class="take-copy"><div class="sec-index">离场带走物</div><h3>带一张写着你名字的<br />参与证书离场。</h3><p>参与证书 · 钢印编号　｜　主题收藏卡牌 · 六战区</p></div>
-      <figure><img src="assets/p12_01.jpeg" alt="落地与卡牌延展物料" loading="lazy" /></figure>
-    </div>
-  </section>
-
-  <!-- ============ 结尾 CTA ============ -->
-  <section class="cta">
-    <div class="cta-inner reveal" data-glass-surface data-gs-refraction="0" data-gs-radius="6" data-gs-background-opacity="0.08" data-gs-blur="10" data-gs-saturation="1.25">
-      <div class="cta-eyebrow"><span class="dot"></span> 世界事件档案馆 · 机密档案 1945</div>
-      <h2>用一份档案，<br />换一局历史。</h2>
-      <p>一份档案，一局历史，三十分钟。</p>
-      <div class="cta-actions">
-        <a class="btn btn-accent btn-lg" href="#top">返回档案首页 <span aria-hidden="true">↗</span></a>
-        <a class="btn btn-outline btn-lg" href="#journey">查看体验流程</a>
-      </div>
-    </div>
-    <div class="cta-mark" aria-hidden="true">1945</div>
-  </section>
-
-</main>
-
-<footer class="footer" data-glass-surface data-gs-refraction="0" data-gs-radius="6" data-gs-background-opacity="0.08" data-gs-blur="10" data-gs-saturation="1.25">
-  <div class="footer-top">
-    <span class="footer-brand">暗牌纪元 <em>/ 档案馆 · 1945</em></span>
-    <span class="footer-note">世界事件档案馆 · 题目一 · 主题乐园 / 线下娱乐体验设计</span>
-  </div>
-  <div class="footer-bottom">
-    <span>作品名称　《暗牌纪元 · 世界事件档案馆》</span>
-    <span>作者　朱子木 · 张清然 · 郭思嘉</span>
-    <span>指导教师　王洪亮</span>
-  </div>
-</footer>
-
-<script src="script.js"></script>
-</body>
-</html>
+<section class="hero"><div class="hero-inner"><div class="hero-copy"><div class="eyebrow reveal"><span class="dot"></span> 世界事件档案馆 · 机密档案 1945</div>
+<h1 class="hero-title reveal"><span class="sr-only">暗牌纪元</span><span class="neon-logo-wrap" data-neon-logo data-text="暗牌纪元" data-weight="800" data-scale="0.82" data-base="#C9A961" data-colors="#6E8897,#D24539,#F05545,#C9A961,#E3C88B,#F0EBE0" data-heat="0.58" data-radius="1.5" data-softness="0.25" data-swell="0.1" data-idle="drift" data-speed="2" data-flare="1" data-intro="0"><span class="neon-logo-fallback">暗牌纪元</span></span></h1>
+<p class="hero-tagline reveal">一份档案，<span class="hl">一局历史</span>。</p><p class="hero-sub reveal">一款以历史事件为卡牌的数字策略游戏。<br>在经济、政治与文化的角力中，用明牌施压、以暗牌设伏。</p>
+<div class="hero-cta reveal"><a class="btn btn-accent btn-lg" href="#cards">浏览十二张事件牌 ↗</a><a class="btn btn-outline btn-lg" href="#gameplay">了解游戏规则 ↓</a></div>
+<div class="hero-meta reveal"><span>四人策略对战</span><i></i><span>12 张事件牌</span><i></i><span>AI / 局域网联机</span></div></div>
+<div class="hero-visual reveal"><div class="poster-frame" data-glass-surface data-gs-refraction="0" data-gs-radius="4" data-gs-background-opacity="0.06" data-gs-blur="8" data-gs-saturation="1.2"><img src="assets/p10_00.jpeg" alt="暗牌纪元项目主视觉海报"><span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span><div class="poster-glass-note"><b>明牌施压 · 暗牌设伏</b><span>世界事件档案馆 / 1945-001 — 012</span></div><span class="frame-label">图 01 — 项目主视觉</span></div></div></div><div class="scroll-hint"><span>向下滚动 · 开始探索</span><i></i></div></section>
+<section class="numbers"><div class="num-grid"><div class="num-item reveal"><div class="num-value">12</div><div class="num-label">张世界事件牌</div></div><div class="num-item reveal"><div class="num-value">3</div><div class="num-label">经济 · 政治 · 文化</div></div><div class="num-item reveal"><div class="num-value">4</div><div class="num-label">玩家同桌对战</div></div><div class="num-item reveal"><div class="num-value">AI</div><div class="num-label">单人练习与联机玩法</div></div></div></section>
+<section class="section" id="concept"><div class="sec-head reveal"><div class="sec-index">01 / WORLD BUILDING</div><h2 class="sec-title">历史不是展品，<br>而是可以<span class="hl">出牌</span>的力量。</h2><p class="sec-lead">2045 年，世界事件档案馆重新开放。十二张被封存的历史事件牌，成为四位档案代理人争夺影响力的筹码。</p></div>
+<div class="pain-grid"><article class="pain reveal"><span class="pain-no">01</span><h3>世界观 · 档案重启</h3><p>历史事件被整理为可被调用的事件牌。每一次选择都会改变经济、政治与文化三条力量轨迹。</p></article><article class="pain reveal"><span class="pain-no">02</span><h3>核心冲突 · 影响力争夺</h3><p>玩家在公开行动与隐藏布局之间权衡，争取资源、压制对手，并防范未知的反制。</p></article><article class="pain reveal"><span class="pain-no">03</span><h3>目标受众 · 策略玩家</h3><p>面向喜欢策略卡牌、历史题材、轻社交对战与阵营博弈的玩家。</p></article></div>
+<div class="concept-band reveal"><div class="band-label">IP 核心概念</div><p>《暗牌纪元》是一款以历史事件为灵感的数字策略卡牌游戏。四位玩家围绕经济、政治、文化三项属性展开回合制博弈，通过明牌即时结算与暗牌条件触发构建攻防关系。玩家需要判断对手意图、管理自身属性，并在有限回合内争夺影响力。</p><div class="band-foot"><span>一句话定位</span><strong>以历史事件为牌，以信息差决定胜负。</strong></div></div></section>
+<section class="section section-alt" id="gameplay"><div class="sec-head reveal"><div class="sec-index">02 / GAMEPLAY</div><h2 class="sec-title">明处交锋，<br>暗处<span class="hl">布局</span>。</h2><p class="sec-lead">围绕目标选择、卡牌类别与属性管理展开的回合制策略对战。</p></div>
+<div class="acts"><article class="act reveal"><div class="act-top"><span class="act-no">01 / SETUP</span><span class="act-time">进入对局</span></div><h3>选择角色 · 进入牌桌</h3><div class="act-place">单人 AI / 局域网联机</div><p>玩家输入名称并选择角色形象，可进入单人 AI 对局，或创建、加入局域网房间，与其他玩家共同开始游戏。</p><div class="act-emotion">准备　建立对局</div></article>
+<article class="act reveal"><div class="act-top"><span class="act-no">02 / ACTION</span><span class="act-time">玩家回合</span></div><h3>选择目标 · 打出手牌</h3><div class="act-place">明牌即时结算 / 暗牌等待触发</div><p>玩家选择目标与手牌。明牌正面公开并立即结算；暗牌以隐藏状态布置，等待满足触发条件后翻开。</p><div class="act-emotion">判断　信息博弈</div></article>
+<article class="act reveal"><div class="act-top"><span class="act-no">03 / RESOLVE</span><span class="act-time">属性与影响力</span></div><h3>管理属性 · 应对反制</h3><div class="act-place">经济 / 政治 / 文化</div><p>不同事件牌影响玩家属性、手牌与行动空间。通过恢复、压制、侦察和防御效果调整局势。</p><div class="act-emotion">策略　攻防转换</div></article></div>
+<div class="device-cols"><article class="device-card reveal"><span class="device-no">机制 01</span><h3>明牌机制</h3><p>卡牌正面朝上，效果在出牌后立即结算。适合公开施压、属性调整、资源变化与情报侦察。</p></article><article class="device-card reveal"><span class="device-no">机制 02</span><h3>暗牌机制</h3><p>暗牌以隐藏状态布置，达到条件后触发。玩家需要预测对手行动，同时管理暗牌数量与风险。</p></article></div></section>
+<section class="section" id="cards"><div class="sec-head reveal"><div class="sec-index">03 / CARD INDEX</div><h2 class="sec-title">十二张世界事件牌，<br>十二种<span class="hl">局势</span>变化。</h2><p class="sec-lead">以下卡面按当前游戏版本的事件名称、类别与效果整理。点击分类可筛选卡牌。</p></div>
+<div class="card-filters" role="group" aria-label="卡牌筛选"><button class="active" data-filter="all">全部卡牌</button><button data-filter="经济">经济</button><button data-filter="政治">政治</button><button data-filter="文化">文化</button><button data-filter="暗">暗牌</button></div>
+<div class="event-grid"><article class="event-card reveal" data-category="经济" data-mode="暗">
+ <figure class="event-art"><img src="assets/cards/card-01.svg" alt="庞氏骗局卡牌正面设计" loading="lazy"><figcaption>档案编号 1945-001</figcaption></figure>
+ <div class="event-copy"><div class="event-meta"><span>经济 · 暗</span><span>1/12</span></div><h3>庞氏骗局</h3><p>暗牌监视目标的后续行动；若连续两次使用经济牌，则触发经济惩罚。</p><div class="event-effect"><b>卡牌效果</b><span>目标接下来两次行动若都是经济牌，经济 −5。</span></div></div></article>
+<article class="event-card reveal" data-category="政治" data-mode="明">
+ <figure class="event-art"><img src="assets/cards/card-02.svg" alt="马六甲海峡危机卡牌正面设计" loading="lazy"><figcaption>档案编号 1945-002</figcaption></figure>
+ <div class="event-copy"><div class="event-meta"><span>政治 · 明</span><span>2/12</span></div><h3>马六甲海峡危机</h3><p>公开打出后影响全场经济：自己损失 2 点，其他玩家各损失 4 点。</p><div class="event-effect"><b>卡牌效果</b><span>自己经济 −2；其他玩家经济 −4。</span></div></div></article>
+<article class="event-card reveal" data-category="经济" data-mode="明">
+ <figure class="event-art"><img src="assets/cards/card-03.svg" alt="五年计划卡牌正面设计" loading="lazy"><figcaption>档案编号 1945-003</figcaption></figure>
+ <div class="event-copy"><div class="event-meta"><span>经济 · 明</span><span>3/12</span></div><h3>五年计划</h3><p>延迟收益事件；三轮后结算，经济增加 6 点，并从公共池领取最多 2 点影响力。</p><div class="event-effect"><b>卡牌效果</b><span>三轮后经济 +6，并从公共池领取至多 2 点影响力。</span></div></div></article>
+<article class="event-card reveal" data-category="政治" data-mode="明">
+ <figure class="event-art"><img src="assets/cards/card-04.svg" alt="克格勃卡牌正面设计" loading="lazy"><figcaption>档案编号 1945-004</figcaption></figure>
+ <div class="event-copy"><div class="event-meta"><span>政治 · 明</span><span>4/12</span></div><h3>克格勃</h3><p>情报侦察牌，可私下查看指定对手及其暗牌布局。</p><div class="event-effect"><b>卡牌效果</b><span>私下查看目标玩家及其布置的暗牌。</span></div></div></article>
+<article class="event-card reveal" data-category="政治" data-mode="暗">
+ <figure class="event-art"><img src="assets/cards/card-05.svg" alt="零和博弈卡牌正面设计" loading="lazy"><figcaption>档案编号 1945-005</figcaption></figure>
+ <div class="event-copy"><div class="event-meta"><span>政治 · 暗</span><span>5/12</span></div><h3>零和博弈</h3><p>反制型暗牌；受到攻击时触发，让攻击者同时承受同等损失。</p><div class="event-effect"><b>卡牌效果</b><span>下次受到攻击时，攻击者也承受同等损失。</span></div></div></article>
+<article class="event-card reveal" data-category="文化" data-mode="明">
+ <figure class="event-art"><img src="assets/cards/card-06.svg" alt="摇滚乐队卡牌正面设计" loading="lazy"><figcaption>档案编号 1945-006</figcaption></figure>
+ <div class="event-copy"><div class="event-meta"><span>文化 · 明</span><span>6/12</span></div><h3>摇滚乐队</h3><p>恢复型文化事件；自动识别经济、政治、文化中当前最低的属性并提升 4 点。</p><div class="event-effect"><b>卡牌效果</b><span>自己当前最低的一项属性 +4。</span></div></div></article>
+<article class="event-card reveal" data-category="政治" data-mode="明">
+ <figure class="event-art"><img src="assets/cards/card-07.svg" alt="铁幕演说卡牌正面设计" loading="lazy"><figcaption>档案编号 1945-007</figcaption></figure>
+ <div class="event-copy"><div class="event-meta"><span>政治 · 明</span><span>7/12</span></div><h3>铁幕演说</h3><p>直接压制指定对手的政治属性，降低其后续行动空间。</p><div class="event-effect"><b>卡牌效果</b><span>目标政治 −4。</span></div></div></article>
+<article class="event-card reveal" data-category="文化" data-mode="明">
+ <figure class="event-art"><img src="assets/cards/card-08.svg" alt="文艺复兴卡牌正面设计" loading="lazy"><figcaption>档案编号 1945-008</figcaption></figure>
+ <div class="event-copy"><div class="event-meta"><span>文化 · 明</span><span>8/12</span></div><h3>文艺复兴</h3><p>提升自身文化 4 点，并额外补充一张手牌。</p><div class="event-effect"><b>卡牌效果</b><span>自己文化 +4，额外摸一张牌。</span></div></div></article>
+<article class="event-card reveal" data-category="文化" data-mode="明">
+ <figure class="event-art"><img src="assets/cards/card-09.svg" alt="旧金山国王卡牌正面设计" loading="lazy"><figcaption>档案编号 1945-009</figcaption></figure>
+ <div class="event-copy"><div class="event-meta"><span>文化 · 明</span><span>9/12</span></div><h3>旧金山国王</h3><p>防护型事件；建立一次性护盾，抵挡下一次攻击后消失。</p><div class="event-effect"><b>卡牌效果</b><span>抵挡一次攻击，持续至自己下回合。</span></div></div></article>
+<article class="event-card reveal" data-category="经济" data-mode="明">
+ <figure class="event-art"><img src="assets/cards/card-10.svg" alt="丝绸之路卡牌正面设计" loading="lazy"><figcaption>档案编号 1945-010</figcaption></figure>
+ <div class="event-copy"><div class="event-meta"><span>经济 · 明</span><span>10/12</span></div><h3>丝绸之路</h3><p>贸易型事件；自己经济增加 3 点，同时指定目标经济增加 1 点。</p><div class="event-effect"><b>卡牌效果</b><span>自己经济 +3，目标经济 +1。</span></div></div></article>
+<article class="event-card reveal" data-category="政治" data-mode="暗">
+ <figure class="event-art"><img src="assets/cards/card-11.svg" alt="滑铁卢战役卡牌正面设计" loading="lazy"><figcaption>档案编号 1945-011</figcaption></figure>
+ <div class="event-copy"><div class="event-meta"><span>政治 · 暗</span><span>11/12</span></div><h3>滑铁卢战役</h3><p>防御型暗牌；下一张指向自己的单体明牌会被自动取消。</p><div class="event-effect"><b>卡牌效果</b><span>自动取消下一张指向自己的单体明牌。</span></div></div></article>
+<article class="event-card reveal" data-category="文化" data-mode="明">
+ <figure class="event-art"><img src="assets/cards/card-12.svg" alt="颓废的一代卡牌正面设计" loading="lazy"><figcaption>档案编号 1945-012</figcaption></figure>
+ <div class="event-copy"><div class="event-meta"><span>文化 · 明</span><span>12/12</span></div><h3>颓废的一代</h3><p>全局干扰事件；所有玩家尝试弃置两张经济牌，无法凑齐者改为损失 3 点政治。</p><div class="event-effect"><b>卡牌效果</b><span>所有玩家弃两张经济牌；不足两张则政治 −3。</span></div></div></article></div></section>
+<section class="section section-alt" id="visuals"><div class="sec-head reveal"><div class="sec-index">04 / VISUAL IDENTITY</div><h2 class="sec-title">档案质感，<br>构成统一的<span class="hl">视觉符号</span>。</h2><p class="sec-lead">以暗色档案界面、旧纸金色、情报红与冷灰蓝构成识别系统。</p></div>
+<div class="symbol-grid"><article class="symbol reveal"><span>01 / LOGOTYPE</span><h3>档案馆标识</h3><p>几何档案印记与“暗牌纪元”字标，强调封存、检索与历史记录。</p></article><article class="symbol reveal"><span>02 / COLOR</span><h3>色彩系统</h3><p>档案金用于编号与重要信息；情报红提示风险；冷灰蓝用于界面层级与辅助信息。</p></article><article class="symbol reveal"><span>03 / CARD FRAME</span><h3>卡牌视觉</h3><p>统一边框、档案编号、属性标签与中心事件符号，让十二张卡牌形成系列化家族。</p></article></div>
+<div class="takeaway reveal"><div class="take-copy"><span class="sec-index">APPLICATION / 视觉应用</span><h3>从卡牌正面，到游戏界面与宣传物料。</h3><p>同一套编号、色彩、边框与图形语言可延展至游戏 UI、角色资料页、活动海报与周边收藏品。</p></div><figure><img src="assets/p09_00.png" alt="暗牌纪元视觉参考与项目图版" loading="lazy"></figure></div></section>
+<section class="cta" id="landing"><div class="cta-inner"><div class="sec-index">WORLD EVENT ARCHIVE / 1945</div><h2>一份档案，<br><span class="hl">一局历史。</span></h2><p>暗牌纪元 · 数字策略卡牌游戏</p><div class="cta-actions"><a class="btn btn-accent btn-lg" href="#cards">重新浏览卡牌 ↗</a><a class="btn btn-outline btn-lg" href="#top">返回顶部 ↑</a></div></div><div class="cta-mark">1945</div></section>
+</main><footer class="footer"><div class="footer-top"><div class="footer-brand">暗牌纪元 <em>WORLD EVENT ARCHIVE</em></div><div>数字娱乐 IP 世界观与视觉系统设计</div></div><div class="footer-bottom"><span>以历史事件为牌，以信息差决定胜负。</span><span>项目展示 · 视觉概念与当前游戏玩法</span></div></footer>
+<script src="script.js"></script></body></html>

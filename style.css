@@ -478,3 +478,15 @@ main{position:relative;z-index:1}
 }
 .cta-inner.glass-surface--fallback{padding:56px 40px;border-radius:18px}
 .footer.glass-surface--fallback{border:0;border-top:1px solid var(--line)}
+
+
+/* ===== 数字娱乐 IP / 事件卡牌图鉴补充样式 ===== */
+.event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:28px 0 0}
+.event-card{display:grid;grid-template-columns:minmax(112px,.82fr) minmax(0,1fr);gap:16px;align-items:start;padding:16px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(34,39,40,.96),rgba(17,19,20,.98));transition:transform .25s,border-color .25s,box-shadow .25s}
+.event-card:hover{transform:translateY(-4px);border-color:rgba(201,169,97,.6);box-shadow:0 16px 38px rgba(0,0,0,.28)}
+.event-art{margin:0;min-width:0}.event-art img{display:block;width:100%;height:auto;border:1px solid rgba(201,169,97,.42);box-shadow:0 10px 24px rgba(0,0,0,.28)}.event-art figcaption{font:9px var(--font-mono);color:var(--muted);margin-top:7px;letter-spacing:.08em}
+.event-copy{min-width:0}.event-meta{display:flex;justify-content:space-between;gap:6px;font:10px var(--font-mono);color:var(--archive-soft);letter-spacing:.08em}.event-copy h3{font-size:17px;line-height:1.45;margin:9px 0 8px;color:var(--paper)}.event-copy p{font-size:12px;line-height:1.8;color:var(--muted);margin:0 0 12px}.event-effect{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:5px}.event-effect b{font:10px var(--font-mono);color:var(--archive);letter-spacing:.14em}.event-effect span{font-size:11px;line-height:1.75;color:var(--paper)}
+.card-filters{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}.card-filters button{appearance:none;background:transparent;border:1px solid var(--line);color:var(--muted);padding:9px 18px;font:12px var(--font-mono);letter-spacing:.08em;cursor:pointer;transition:.2s}.card-filters button:hover,.card-filters button.active{border-color:var(--archive);color:var(--paper);background:rgba(201,169,97,.1)}
+.event-card[hidden]{display:none}
+@media(max-width:1100px){.event-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.event-grid{grid-template-columns:1fr}.event-card{grid-template-columns:118px minmax(0,1fr);gap:13px;padding:12px}.event-copy h3{font-size:16px}.event-copy p{font-size:11px}.event-effect span{font-size:10px}}
